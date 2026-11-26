@@ -22,7 +22,6 @@ background-color: #f4f4f4;
 }
 header, main, section, footer { background: transparent; }
 
-/* Navbar centralizada e alinhada */
 .navbar-custom {
 padding: 14px 20px;
 background-color: #f4f4f4;
@@ -91,7 +90,6 @@ pointer-events: none;
 }
 .img-navbar-logo { object-fit: contain; border-radius: 6px; background-color: transparent; }
 
-/* Intro Hero Section */
 .intro-section {
 padding: 55px 0 75px 0;
 background-color: #f4f4f4;
@@ -176,7 +174,7 @@ height: auto;
 box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
-/* Seção Sobre */
+
 .about-section { padding: 120px 0; color: white; text-align: center; position: relative; overflow: hidden; background: linear-gradient(180deg, #f4f4f4 0%, #b61c1c 25%, #b61c1c 80%, #000000 100%); }
 .star-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 750px; height: 750px; z-index: 1; opacity: 0.25; pointer-events: none; }
 .about-section .container { position: relative; z-index: 2; }
@@ -186,7 +184,6 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 .btn-about-white { width: 180px; height: 45px; border: none; border-radius: 25px; background: #ffffff; color: #000000; font-size: 15px; font-weight: bold; text-transform: uppercase; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
 .btn-about-white:hover { transform: scale(1.05); color: #b61c1c; }
 
-/* Cards de Noticias */
 .news-section { padding: 90px 0; background-color: #000000; }
 .news-card { background: rgba(20, 20, 20, 0.85) !important; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.3); transition: 0.3s; height: 100%; display: flex; flex-direction: column; text-align: left; }
 .news-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
@@ -200,7 +197,7 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 .btn-news-link { color: #ff4d4d; text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; display: inline-block; cursor: pointer; border: none; background: none; padding: 0; font-weight: bold; }
 .btn-news-link:hover { color: #ffffff; }
 
-/* Guia da Feira Tecnológica */
+
 .guide-section { padding: 90px 0; background-color: #f4f4f4; }
 .guide-section-title { color: #111111; font-size: 2.3rem; letter-spacing: 2px; text-align: center; margin-bottom: 12px; text-transform: uppercase; }
 .guide-section-subtitle { color: #555555; font-family: sans-serif; font-size: 15px; text-align: center; max-width: 760px; margin: 0 auto 45px auto; line-height: 1.6; }
@@ -216,14 +213,13 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 .btn-guide-link { color: #b61c1c; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; display: inline-block; cursor: pointer; border: none; background: none; padding: 0; font-weight: bold; }
 .btn-guide-link:hover { color: #000000; }
 
-/* Localização */
 .location-section { padding: 90px 0; color: white; text-align: center; background-color: #000000; }
 .location-title { font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 15px; color: #ffffff; text-align: center; }
 .location-subtitle { font-size: 16px; color: rgba(255, 255, 255, 0.9); margin-bottom: 40px; text-align: center; font-family: sans-serif; }
 .map-responsive { overflow: hidden; padding-bottom: 450px; position: relative; height: 0; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.2); }
 .map-responsive iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; border: 0; }
 
-/* FAQ */
+
 .faq-section { padding: 90px 0; color: white; text-align: center; background-color: #000000; }
 .accordion-item-custom { background: rgba(255, 255, 255, 0.08) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; border-radius: 15px !important; margin-bottom: 15px; overflow: hidden; backdrop-filter: blur(5px); text-align: left; }
 .accordion-button-custom { background: transparent !important; color: white !important; font-size: 15px; text-transform: uppercase; padding: 20px; box-shadow: none !important; }
@@ -231,7 +227,7 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 .accordion-button-custom::after { filter: invert(1); }
 .accordion-body-custom { background: rgba(0, 0, 0, 0.4); color: #ddd; font-size: 14px; line-height: 1.6; font-family: sans-serif; }
 
-/* Footer */
+
 .footer-custom { color: rgba(255,255,255,0.6); padding: 60px 0; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; background-color: #000000; }
 .footer-custom p { text-transform: uppercase; letter-spacing: 0.5px; }
 .footer-custom a { color: #ff4d4d; text-decoration: none; transition: 0.2s; }
@@ -279,7 +275,7 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 </button>
 <div class="collapse navbar-collapse" id="navbarNav">
 <div class="navbar-nav-custom">
-<!-- Botão Votar existente (vai para o login) -->
+
 <a class="btn-nav-red" href="{{ url_for('auth.register') }}">Votar</a>
 <a class="nav-link-custom" href="{{ url_for('estandes') }}">Estandes</a>
 <a class="nav-link-custom" href="{{ url_for('ranking') }}">Ranking</a>
@@ -297,7 +293,6 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 </nav>
 </header>
 
-<!-- BLOCO DE ALERTAS -->
 {% with messages = get_flashed_messages(with_categories=true) %}
  {% if messages %}
 <div class="container mt-3">
@@ -316,20 +311,20 @@ box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 <div class="container">
 <div class="row align-items-center justify-content-center">
 <div class="col-md-6 mb-4 mb-md-0 hero-brand-block text-center">
-<!-- TROFEU -->
+
 <div class="trophy-container">
 <img src="{{ url_for('static', filename='trofeu.png') }}" alt="Troféu FeiraScore" class="hero-feirascore-image">
-<!-- FEIRA SCORE -->
+
 <div class="hero-wordmark">
 <span class="feira">FEIRA</span>
 <span class="score">SCORE</span>
 </div>
 </div>
-<!-- FRASE -->
+
 <p class="main-subtitle">
 Quem lidera, <span>brilha.</span>
 </p>
-<!-- BOTÃO -->
+
 <a href="#sobre" class="btn-main-red d-inline-flex align-items-center justify-content-center text-decoration-none">
 Saiba Mais
 </a>
@@ -361,7 +356,7 @@ Saiba Mais
 </div>
 </section>
 
-<!-- SEÇÃO DE NOTÍCIAS -->
+
 <section class="news-section" id="noticias">
 <div class="container">
 <h2 class="text-center text-uppercase mb-5" style="letter-spacing: 2px; color: #ffffff;">Últimas Notícias</h2>
@@ -422,7 +417,7 @@ Saiba Mais
 </div>
 </section>
 
-<!-- SEÇÃO GUIA DA FEIRA TECNOLÓGICA -->
+
 <section class="guide-section" id="guia-feira">
 <div class="container">
 <h2 class="guide-section-title">GUIA DA FEIRA TECNOLÓGICA</h2>

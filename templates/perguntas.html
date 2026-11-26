@@ -19,7 +19,6 @@
 
             <form method="POST" action="{{ url_for('exibir_pergunta', numero=numero_atual) }}">
                 
-                <!-- Seleção do Estande -->
                 <div class="mb-3">
                     <label class="form-label">Selecione o Estande/Projeto:</label>
                     <select name="estande" class="form-select bg-dark text-light border-secondary" required>
@@ -30,7 +29,7 @@
                     </select>
                 </div>
 
-                <!-- Avaliação/Nota -->
+  
                 <div class="mb-4">
                     <label class="form-label">Sua Nota/Resposta:</label>
                     <div class="d-flex justify-content-between gap-2">

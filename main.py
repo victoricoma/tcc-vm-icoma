@@ -18,19 +18,16 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 try:
     import cloudinary
     import cloudinary.uploader
-except ImportError:          # biblioteca ainda não instalada: usa a pasta local
+except ImportError:          
     cloudinary = None
 
 
 app = Flask(__name__)
 
-# Em produção defina a variável de ambiente SECRET_KEY
 app.secret_key = os.environ.get('SECRET_KEY', 'troque-esta-chave-em-producao')
 
 
-# ==========================================================
-# FIREBASE (login, controle de 1 voto e banco de dados)
-# ==========================================================
+
 
 def obter_caminho_chave():
     """No Render a chave fica em /etc/secrets (Secret File).
@@ -73,29 +70,19 @@ def ja_votou_no_banco():
     return False
 
 
-# ==========================================================
-# CONFIGURAÇÃO DE UPLOAD
-# ==========================================================
 
-# Caminho absoluto: funciona mesmo se o main.py for executado de outra pasta
+
+
 UPLOAD_FOLDER = os.path.join(app.root_path, 'static', 'uploads')
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-# Só aceita imagens e vídeos (evita que alguém envie arquivos perigosos para o site)
+
 EXTENSOES_PERMITIDAS = {
     '.jpg', '.jpeg', '.png', '.gif', '.webp',
     '.mp4', '.webm', '.mov',
 }
 
-
-# ----------------------------------------------------------
-# ARMAZENAMENTO DAS MÍDIAS
-# Com as variáveis CLOUDINARY_* definidas no Render, as fotos e vídeos vão
-# para o Cloudinary (ficam guardados para sempre e o Firestore guarda o link).
-# Sem elas, o site continua salvando em static/uploads (que o Render apaga
-# a cada reinício/deploy).
-# ----------------------------------------------------------
 
 PASTA_SEGREDOS = '/etc/secrets'
 
@@ -127,7 +114,6 @@ if CLOUDINARY_ATIVO:
         secure=True,
     )
 
-# Aparece nos Logs do Render quando o site inicia
 print('Cloudinary ativo:', CLOUDINARY_ATIVO,
       '| biblioteca instalada:', cloudinary is not None,
       '| variáveis definidas:', bool(_CLOUD_NAME and _API_KEY and _API_SECRET))
@@ -186,8 +172,6 @@ def salvar_midias(arquivos):
             ignoradas += 1
             continue
 
-        # O prefixo aleatório impede que um projeto sobrescreva a foto de outro
-        # quando os dois enviam arquivos com o mesmo nome (ex.: "foto.jpg")
         base_segura = secure_filename(base) or 'midia'
         sufixo = f'{uuid.uuid4().hex[:8]}_{base_segura}'
 
@@ -233,11 +217,7 @@ def apagar_arquivo_midia(nome_arquivo):
         os.remove(caminho)
 
 
-# ==========================================================
-# ESTANDES NO FIRESTORE
-# Coleção "estandes": um documento por projeto
-# {turma, turma_busca, nome, resumo, midias, criadoEm}
-# ==========================================================
+
 
 def colecao_estandes():
     return db.collection('estandes')
@@ -299,11 +279,7 @@ def estande_por_indice(index):
     return lista[index]
 
 
-# ==========================================================
-# VOTAÇÃO: PERGUNTAS
-# ==========================================================
 
-# As 8 perguntas da votação: o visitante escolhe UM projeto em cada uma
 PERGUNTAS_VOTACAO = [
     {"titulo": "Tema da feira",      "pergunta": "Qual website apresentou o melhor design e interface visual?"},
     {"titulo": "Melhor decoração",   "pergunta": "Qual website ofereceu a experiência de navegação mais fluida?"},
@@ -335,52 +311,39 @@ def contar_votos():
     return contadores, votantes
 
 
-# ==========================================================
-# BLUEPRINT DE AUTENTICAÇÃO
-# ==========================================================
 
 try:
     from app.controllers.auth_controller import auth_bp
     app.register_blueprint(auth_bp)
 except Exception as e:
     print("Aviso: não foi possível carregar o auth_controller:", repr(e))
-    traceback.print_exc()          # mostra nos Logs a linha exata do problema
+    traceback.print_exc()          
 
 
-# ==========================================================
-# BLUEPRINT DE PROJETOS (app/controllers/project_controller.py)
-# ==========================================================
+
 
 try:
     from app.controllers.project_controller import project_bp
     app.register_blueprint(project_bp)
 except Exception as e:
     print("Aviso: não foi possível carregar o project_controller:", repr(e))
-    traceback.print_exc()          # mostra nos Logs a linha exata do problema
+    traceback.print_exc()          
 
 
-# ==========================================================
-# PÁGINA PRINCIPAL
-# ==========================================================
 
 @app.route("/")
 def index():
     return render_template('index.html', site='Feirascore')
 
 
-# ==========================================================
-# CADASTRO DE ESTANDE
-# ==========================================================
-# ==========================================================
-# CADASTRO DE ESTANDE
-# ==========================================================
+
 
 @app.route('/descricaoprojeto', methods=['GET', 'POST'])
 def pagina_descricao():
     if request.method == 'POST':
         return processar_envio_estande()
     
-    # Passa a turma guardada na sessão para o HTML preencher automaticamente
+  
     turma_autorizada = session.get('turma_logada', '')
     return render_template('pages/descricaoprojeto.html', turma_autorizada=turma_autorizada)
 
@@ -405,15 +368,12 @@ def processar_envio_estande():
 
     midias_salvas, ignoradas = salvar_midias(request.files.getlist('midias'))
 
-    # A turma já tem projeto: só acrescenta as fotos/vídeos novos (o texto, o
-    # identificador e os votos do projeto continuam como estão).
     if existente:
         if not midias_salvas:
             flash(f'A turma "{turma}" já possui um estande cadastrado. '
                   'Para atualizar, envie ao menos uma foto ou vídeo.', 'error')
             return redirect(url_for('pagina_descricao'))
 
-        # Remove da lista as mídias antigas que o Render já apagou
         mantidas = [m for m in existente.get('midias', []) if midia_existe(m)]
         try:
             colecao_estandes().document(existente['id']).update({
@@ -431,7 +391,7 @@ def processar_envio_estande():
         return redirect(url_for('descricaoprojeto'))
 
 
-    # Salva no Firestore (o ID do documento é o identificador usado na votação)
+
     estande_id = uuid.uuid4().hex
     try:
         colecao_estandes().document(estande_id).set({
@@ -443,7 +403,7 @@ def processar_envio_estande():
             'criadoEm': firestore.SERVER_TIMESTAMP,
         })
     except Exception as erro:
-        # Se o banco falhar, não deixa arquivos órfãos na pasta de uploads
+        
         print('Erro ao salvar estande no Firestore:', erro)
         for arquivo in midias_salvas:
             apagar_arquivo_midia(arquivo)
@@ -456,17 +416,12 @@ def processar_envio_estande():
     return redirect(url_for('estandes'))
 
 
-# ==========================================================
-# LISTAGEM DOS ESTANDES
-# ==========================================================
 
 @app.route('/estandes')
 def estandes():
     return render_template('estandes.html', estandes=carregar_estandes())
 
-# ==========================================================
-# DICIONÁRIO DE CÓDIGOS DAS TURMAS (VALIDAÇÃO DE LOGIN)
-# ==========================================================
+
 CODIGOS_TURMAS = {
     "2176327": "turma 01", "1489922": "turma 02", "8163598": "turma 03", "8629015": "turma 04",
     "3908372": "turma 05", "8077417": "turma 06", "5337343": "turma 07", "9884271": "turma 08",
@@ -485,9 +440,6 @@ CODIGOS_TURMAS = {
     "2866878": "turma 57", "4802876": "turma 58"
 }
 
-# ==========================================================
-# LOGIN DO ESTUDANTE / REGISTRO
-# ==========================================================
 
 from flask import jsonify
 
@@ -501,14 +453,13 @@ def estudantelogin():
         usuario = dados.get('username', '').strip()
         codigo = dados.get('password', '').strip()
 
-        # Valida se o código inserido pertence à lista oficial de códigos das turmas
         codigo_valido = codigo in CODIGOS_TURMAS
 
-        # Também verifica se corresponde a um estande registado no Firestore
+      
         estande_encontrado = buscar_estande_por_turma(codigo) or buscar_estande_por_turma(usuario)
 
         if codigo_valido or estande_encontrado:
-            # Guarda na sessão a turma correspondente se for válida pela lista
+            
             if codigo_valido:
                 session['turma_logada'] = CODIGOS_TURMAS[codigo]
             
@@ -524,20 +475,15 @@ def estudantelogin():
 
     return render_template('login/estudantelogin.html')
 
-# ----------------------------------------------------------
-# DESCRICAO PROJETO
-# ----------------------------------------------------------
 @app.route('/descricaoprojeto')
 def descricaoprojeto():
-    # sua lógica da página aqui
+   
     return render_template('descricaoprojeto.html')
 
 @app.route('/register')
 def register():
     return render_template('login/register.html')
-# ----------------------------------------------------------
-# LOGIN COM GOOGLE (recebe o token enviado pelo firebase.js)
-# ----------------------------------------------------------
+
 
 @app.route('/login/google', methods=['POST'])
 def login_google():
@@ -548,7 +494,7 @@ def login_google():
         flash('Não foi possível confirmar o login. Tente novamente.', 'error')
         return redirect(url_for('register'))
 
-    # Confere se o token é verdadeiro (assinado pelo Firebase e não expirado)
+    
     try:
         dados = firebase_auth.verify_id_token(id_token, clock_skew_seconds=10)
     except Exception as erro:
@@ -558,14 +504,14 @@ def login_google():
 
     uid = dados['uid']
 
-    # Começa uma sessão limpa para esta pessoa
+ 
     session.clear()
     session['uid'] = uid
     session['email'] = dados.get('email', '')
     session['nome'] = dados.get('name', session['email'])
     session['id_dispositivo'] = id_dispositivo
 
-    # Esta conta ou este aparelho já votou?
+   
     aparelho_votou = db.collection('dispositivos').document(id_dispositivo).get().exists
     conta_votou = db.collection('votos').document(uid).get().exists
     session['votou'] = aparelho_votou or conta_votou
@@ -583,21 +529,14 @@ def sair():
     return redirect(url_for('register'))
 
 
-# ==========================================================
-# COMPATIBILIDADE COM O index.html ANTIGO
-# Versões antigas da página inicial têm botões ("Ver Listagem") que apontam para
-# 'listar_projetos'. Esta rota NÃO lista nem exclui nada (aceita só GET):
-# apenas leva para a tela de login, evitando erro 500 na página inicial.
-# ==========================================================
+
 
 @app.route('/projetos')
 def listar_projetos():
     return redirect(url_for('estudantelogin'))
 
 
-# ==========================================================
-# VOTAÇÃO  (uma cédula com 8 perguntas, 1 projeto por pergunta)
-# ==========================================================
+
 
 def primeira_sem_resposta(respostas):
     for i in range(1, len(PERGUNTAS_VOTACAO) + 1):
@@ -669,15 +608,12 @@ def exibir_pergunta(numero):
         if numero < total:
             return redirect(url_for('exibir_pergunta', numero=numero + 1))
 
-        # última pergunta: confere se todas foram respondidas e registra
         if len(respostas) < total:
             return redirect(url_for(
                 'exibir_pergunta', numero=primeira_sem_resposta(respostas)
             ))
 
-        # Registra no Firestore: 1 voto por conta e 1 por aparelho.
-        # O "create" falha se o documento já existir, e isso bloqueia o voto repetido.
-        # A cédula salva em "votos" é o que o ranking usa para contar.
+
         try:
             batch = db.batch()
             batch.create(db.collection('votos').document(session['uid']), {
@@ -707,7 +643,6 @@ def exibir_pergunta(numero):
         flash('Voto registrado com sucesso! Obrigado pela participação.', 'success')
         return redirect(url_for('ranking'))
 
-    # GET: não deixa pular perguntas
     faltando = primeira_sem_resposta(respostas)
     if numero > faltando:
         return redirect(url_for('exibir_pergunta', numero=faltando))
@@ -759,10 +694,7 @@ def ranking():
     )
 
 
-# ==========================================================
-# DIAGNÓSTICO: com a variável MOSTRAR_ERROS=1 o erro 500 mostra
-# o motivo na própria página (remova a variável depois de resolver)
-# ==========================================================
+
 
 @app.errorhandler(500)
 def erro_interno(e):
@@ -774,9 +706,6 @@ def erro_interno(e):
     return 'Erro interno do servidor.', 500
 
 
-# ==========================================================
-# EXECUÇÃO
-# ==========================================================
 
 if __name__ == "__main__":
     app.run(

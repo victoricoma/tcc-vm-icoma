@@ -62,7 +62,6 @@
       margin-top: 8px;
     }
 
-    /* Mensagem (ex.: voto registrado) */
     .aviso {
       position: relative;
       max-width: 520px;
@@ -87,7 +86,7 @@
       color: inherit;
     }
 
-    /* Pódio + mascote */
+   
     .podio-area {
       display: flex;
       align-items: flex-end;
@@ -147,7 +146,6 @@
       display: block;
     }
 
-    /* Lista de barras */
     .lista {
       margin: 34px auto 0;
       display: flex;
@@ -186,7 +184,6 @@
     .barra.vermelha { background: linear-gradient(90deg, #c51b1b 0%, #000 100%); color: #fff; }
     .barra.cinza { background: #dcdcdc; color: #222; }
 
-    /* Resultado por pergunta */
     .secao-titulo {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
@@ -276,14 +273,13 @@
           {% endfor %}
         </div>
 
-        <!-- Mascote -->
+
         <div class="mascote-box">
           <img src="{{ url_for('static', filename='mascote.png') }}" alt="Mascote FeiraScore" class="mascote"
                onerror="this.style.display='none'">
         </div>
       </div>
 
-      <!-- CLASSIFICAÇÃO GERAL -->
       <div class="lista">
         {% for item in geral %}
           <div class="barra {{ 'vermelha' if loop.index <= 3 and item.qtd > 0 else 'cinza' }}"
@@ -294,7 +290,7 @@
         {% endfor %}
       </div>
 
-      <!-- RESULTADO POR PERGUNTA -->
+
       {% if request.args.get('detalhes') %}
       <h2 class="secao-titulo">Vencedores por pergunta</h2>
       <div class="categorias">
@@ -329,7 +325,7 @@
     });
   </script>
 
-  <!-- VLIBRAS INTEGRADO -->
+  
   <div vw class="enabled">
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper>

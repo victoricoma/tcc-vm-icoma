@@ -6,17 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FeiraScore - Ranking e Estatísticas</title>
 
-  <!-- Bootstrap 5 CSS -->
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- FontAwesome Icons -->
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Google Fonts (Bungee, Teko, Russo One) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Russo+One&family=Teko:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Chart.js para o gráfico de pico de votação -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
@@ -52,14 +50,13 @@
       letter-spacing: 1px;
     }
 
-    /* 1. SEÇÃO RANKING / HALL DA FAMA */
+    
     .ranking-section {
       padding: 80px 0;
       background-color: #050505;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* Pódio Visual */
     .podium-container {
       display: flex;
       justify-content: center;
@@ -134,7 +131,6 @@
       line-height: 1;
     }
 
-    /* Filtros do Ranking */
     .btn-filter-custom {
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
@@ -181,7 +177,7 @@
     }
 
 
-    /* 2. DESTAQUE DO MOMENTO */
+
     .trending-section {
       padding: 70px 0;
       background: linear-gradient(180deg, #050505 0%, #110202 50%, #050505 100%);
@@ -236,7 +232,7 @@
     }
 
 
-    /* 3. PAINEL DE TRANSPARÊNCIA E ESTATÍSTICAS */
+   
     .stats-section {
       padding: 80px 0;
       background-color: #000000;
@@ -279,7 +275,7 @@
     }
 
 
-    /* 4. MURAL DO PÚBLICO (FEED DE COMENTÁRIOS) */
+  
     .feed-section {
       padding: 80px 0;
       background-color: #050505;
@@ -336,7 +332,6 @@
       background: rgba(255, 77, 77, 0.1);
     }
 
-    /* Responsividade */
     @media (max-width: 768px) {
       .podium-container {
         flex-direction: column;
@@ -356,15 +351,15 @@
 <body>
 
   <main>
-    <!-- ================= 1. RANKING GERAL / HALL DA FAMA ================= -->
+
     <section class="ranking-section" id="ranking">
       <div class="container">
         <h2 class="section-title">HALL DA <span>FAMA</span></h2>
         <p class="section-subtitle">Classificação em tempo real dos projetos mais votados</p>
 
-        <!-- PÓDIO (1º, 2º e 3º Lugar) -->
+    
         <div class="podium-container">
-          <!-- 2º LUGAR -->
+      
           <div class="podium-card podium-2">
             <div class="podium-crown"><i class="fa-solid fa-medal"></i></div>
             <div class="podium-stand-name">EcoTech Sensor</div>
@@ -372,7 +367,6 @@
             <div class="podium-score">1.240 pts</div>
           </div>
 
-          <!-- 1º LUGAR -->
           <div class="podium-card podium-1">
             <div class="podium-crown"><i class="fa-solid fa-crown"></i></div>
             <div class="podium-stand-name">FeiraScore</div>
@@ -380,7 +374,7 @@
             <div class="podium-score">1.850 pts</div>
           </div>
 
-          <!-- 3º LUGAR -->
+        
           <div class="podium-card podium-3">
             <div class="podium-crown"><i class="fa-solid fa-award"></i></div>
             <div class="podium-stand-name">Horta Automatizada</div>
@@ -389,7 +383,7 @@
           </div>
         </div>
 
-        <!-- FILTROS DE CATEGORIA -->
+       
         <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
           <button class="btn btn-filter-custom active" onclick="filterRanking('todos')">Geral</button>
           <button class="btn btn-filter-custom" onclick="filterRanking('tecnologia')">Tecnologia & Software</button>
@@ -397,7 +391,6 @@
           <button class="btn btn-filter-custom" onclick="filterRanking('sustentabilidade')">Sustentabilidade</button>
         </div>
 
-        <!-- TABELA DINÂMICA -->
         <div class="ranking-table-container">
           <div class="table-responsive">
             <table class="table table-dark-custom align-middle">
@@ -440,7 +433,7 @@
     </section>
 
 
-    <!-- ================= 2. DESTAQUE DO MOMENTO (EM ALTA) ================= -->
+
     <section class="trending-section" id="em-alta">
       <div class="container">
         <div class="row justify-content-center">
@@ -470,13 +463,13 @@
     </section>
 
 
-    <!-- ================= 3. PAINEL DE TRANSPARÊNCIA E ESTATÍSTICAS ================= -->
+   
     <section class="stats-section" id="estatisticas">
       <div class="container">
         <h2 class="section-title">PAINEL DE <span>TRANSPARÊNCIA</span></h2>
         <p class="section-subtitle">Dados do volume de avaliações processados pelo sistema</p>
 
-        <!-- CONTADORES DINÂMICOS -->
+       
         <div class="row g-4">
           <div class="col-md-4">
             <div class="stat-box">
@@ -501,7 +494,6 @@
           </div>
         </div>
 
-        <!-- GRÁFICO DE PICO DE VOTAÇÃO -->
         <div class="chart-container-box">
           <h4 class="text-uppercase mb-4" style="font-size: 1.2rem; color: #fff;">Horários de Maior Pico de Avaliação</h4>
           <canvas id="votesChart" height="100"></canvas>
@@ -510,7 +502,7 @@
     </section>
 
 
-    <!-- ================= 4. MURAL DO PÚBLICO (FEED DE COMENTÁRIOS) ================= -->
+  
     <section class="feed-section" id="mural">
       <div class="container">
         <h2 class="section-title">MURAL DO <span>PÚBLICO</span></h2>
@@ -518,7 +510,7 @@
 
         <div class="row g-4 justify-content-center">
           
-          <!-- Comentário 1 -->
+  
           <div class="col-md-4">
             <div class="comment-card">
               <div>
@@ -535,7 +527,6 @@
             </div>
           </div>
 
-          <!-- Comentário 2 -->
           <div class="col-md-4">
             <div class="comment-card">
               <div>
@@ -552,7 +543,6 @@
             </div>
           </div>
 
-          <!-- Comentário 3 -->
           <div class="col-md-4">
             <div class="comment-card">
               <div>
@@ -574,12 +564,12 @@
     </section>
   </main>
 
-  <!-- Script Bootstrap -->
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Lógica JavaScript Dinâmica -->
+
   <script>
-    // 1. Função da Curtida nos Comentários
+    
     function likeComment(btn) {
       const heartIcon = btn.querySelector('i');
       const countSpan = btn.querySelector('span');
@@ -596,14 +586,14 @@
       }
     }
 
-    // 2. Filtro Simulado do Ranking
+
     function filterRanking(categoria) {
       document.querySelectorAll('.btn-filter-custom').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
-      // Aqui você adicionaria a lógica para filtrar a tabela dinamicamente com dados do backend (Flask/API)
+      
     }
 
-    // 3. Inicialização do Gráfico com Chart.js
+   
     document.addEventListener("DOMContentLoaded", function () {
       const ctx = document.getElementById('votesChart').getContext('2d');
       new Chart(ctx, {
