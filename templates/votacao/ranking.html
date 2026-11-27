@@ -253,7 +253,7 @@
       {% set total = geral|sum(attribute='qtd') %}
       {% set maximo = geral[0].qtd %}
 
-      <!-- PÓDIO -->
+     
       <div class="podio-area">
         <div class="podio">
           {% for r in [3, 1, 0, 2, 4] if r < geral|length %}

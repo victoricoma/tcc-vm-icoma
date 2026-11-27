@@ -54,7 +54,7 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Botão do Google no formato do campo anterior */
+
 .btn-google-custom {
   height: 48px;
   border: none;
@@ -73,7 +73,7 @@ body {
   transform: scale(1.02);
 }
 
-/* Botão VOTAR centralizado na parte inferior do card */
+
 .btn-votar {
   width: 125px;
   height: 42px;

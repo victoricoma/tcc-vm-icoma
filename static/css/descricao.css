@@ -21,7 +21,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Container expandido */
+
 .page-container {
   width: 100%;
   max-width: 1050px;
@@ -31,7 +31,7 @@ body {
   flex-direction: column;
 }
 
-/* --- CABEÇALHO E SVG DOS BONEQUINHOS --- */
+
 .header-logo {
   display: flex;
   align-items: center;
@@ -48,7 +48,7 @@ body {
   filter: drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.4));
 }
 
-/* --- CONTEÚDO PRINCIPAL --- */
+
 .content-wrapper {
   margin-top: 10px;
   display: flex;
@@ -69,7 +69,7 @@ body {
   margin-bottom: 20px;
 }
 
-/* --- INPUTS E TEXTAREA --- */
+
 .input-container {
   display: flex;
   flex-direction: column;
@@ -121,7 +121,7 @@ body {
   font-weight: 700;
 }
 
-/* --- ÁREA DE UPLOAD --- */
+
 .upload-box {
   width: 100%;
   min-height: 190px;
@@ -153,7 +153,7 @@ body {
   background-color: rgba(255, 255, 255, 0.5);
 }
 
-/* --- PRÉ-VISUALIZAÇÃO DE MÍDIAS --- */
+
 .preview-container {
   display: flex;
   flex-wrap: wrap;
@@ -201,7 +201,7 @@ body {
   background-color: #d70015;
 }
 
-/* --- CAIXA DE INFORMAÇÕES ADICIONAIS --- */
+
 .info-box {
   margin-bottom: 25px;
 }
@@ -220,7 +220,7 @@ body {
   font-weight: 500;
 }
 
-/* --- BOTÃO ENVIAR --- */
+
 .btn-main {
   display: block;
   margin: 10px auto 0 auto;
@@ -236,7 +236,7 @@ body {
   font-family: 'Sceageus', 'Segoe UI', Arial, sans-serif !important;
 }
 
-/* --- MODAL DE ALERTA PERSONALIZADO --- */
+
 .custom-alert-overlay {
   position: fixed;
   top: 0;

@@ -94,7 +94,6 @@ body {
   color: #ffffff;
 }
 
-/* --- MODAL DE ALERTA PERSONALIZADO (SEM TITULO DO SERVIDOR) --- */
 .custom-alert-overlay {
   position: fixed;
   top: 0;

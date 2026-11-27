@@ -30,8 +30,6 @@ app.secret_key = os.environ.get('SECRET_KEY', 'troque-esta-chave-em-producao')
 
 
 def obter_caminho_chave():
-    """No Render a chave fica em /etc/secrets (Secret File).
-    No computador local fica na mesma pasta do main.py."""
     caminho_render = '/etc/secrets/serviceAccountKey.json'
     if os.path.exists(caminho_render):
         return caminho_render
@@ -51,7 +49,6 @@ db = firestore.client()
 
 
 def id_dispositivo_valido(valor):
-    """Confere se o ID do aparelho tem formato de UUID."""
     try:
         uuid.UUID(valor)
         return True
@@ -60,7 +57,6 @@ def id_dispositivo_valido(valor):
 
 
 def ja_votou_no_banco():
-    """Confere no Firestore se a conta ou o aparelho da sessão já votou."""
     uid = session.get('uid')
     id_dispositivo = session.get('id_dispositivo')
     if uid and db.collection('votos').document(uid).get().exists:
@@ -88,8 +84,6 @@ PASTA_SEGREDOS = '/etc/secrets'
 
 
 def ler_segredo(nome):
-    """Lê um valor secreto: primeiro como variável de ambiente (Environment
-    Variables do Render) e, se não existir, como Secret File em /etc/secrets."""
     valor = os.environ.get(nome)
     if valor and valor.strip():
         return valor.strip()
@@ -125,7 +119,6 @@ def eh_url(nome):
 
 @app.template_global()
 def url_midia(nome):
-    """Endereço da mídia: link do Cloudinary ou arquivo em static/uploads."""
     if eh_url(nome):
         return nome
     return url_for('static', filename='uploads/' + nome)
@@ -137,8 +130,6 @@ def eh_video(nome):
 
 
 def avisar_falhas(ignoradas):
-    """Avisa quantos arquivos não foram enviados. Com MOSTRAR_ERROS=1 no Render,
-    mostra também o motivo técnico devolvido pelo Cloudinary."""
     if not ignoradas:
         return
     flash(f'{ignoradas} arquivo(s) não enviado(s): use imagens ou vídeos e confira o tamanho.', 'error')
@@ -148,16 +139,12 @@ def avisar_falhas(ignoradas):
 
 
 def midia_existe(nome):
-    """Link do Cloudinary sempre vale; arquivo local só se ainda estiver no servidor
-    (o Render apaga a pasta static/uploads a cada reinício/deploy)."""
     if eh_url(nome):
         return True
     return os.path.exists(os.path.join(app.config['UPLOAD_FOLDER'], nome))
 
 
 def salvar_midias(arquivos):
-    """Envia os arquivos (Cloudinary ou static/uploads) com um nome único.
-    Devolve (lista_de_nomes_ou_links_salvos, quantidade_nao_enviada)."""
     salvas = []
     ignoradas = 0
 
@@ -198,7 +185,6 @@ def salvar_midias(arquivos):
 
 
 def apagar_arquivo_midia(nome_arquivo):
-    """Apaga a mídia: no Cloudinary (se for um link de lá) ou em static/uploads."""
     if eh_url(nome_arquivo):
         if CLOUDINARY_ATIVO and 'res.cloudinary.com' in nome_arquivo and '/upload/' in nome_arquivo:
             try:
@@ -224,8 +210,6 @@ def colecao_estandes():
 
 
 def carregar_estandes():
-    """Lista os estandes do banco, do mais novo para o mais antigo.
-    Cada item vem com a chave 'id' (o ID do documento no Firestore)."""
     documentos = colecao_estandes().order_by(
         'criadoEm', direction=firestore.Query.DESCENDING
     ).stream()
@@ -251,7 +235,6 @@ def buscar_estande(estande_id):
 
 
 def turma_ja_cadastrada(turma, ignorar_id=None):
-    """Confere se já existe estande com essa turma (sem diferenciar maiúsculas)."""
     consulta = colecao_estandes().where(
         filter=FieldFilter('turma_busca', '==', turma.lower())
     ).stream()
@@ -259,7 +242,6 @@ def turma_ja_cadastrada(turma, ignorar_id=None):
 
 
 def buscar_estande_por_turma(turma):
-    """Devolve o estande dessa turma (sem diferenciar maiúsculas) ou None."""
     consulta = colecao_estandes().where(
         filter=FieldFilter('turma_busca', '==', turma.lower())
     ).stream()
@@ -271,8 +253,6 @@ def buscar_estande_por_turma(turma):
 
 
 def estande_por_indice(index):
-    """As rotas de edição usam a posição na lista (index).
-    Carrega a lista do banco e devolve o estande dessa posição."""
     lista = carregar_estandes()
     if index < 0 or index >= len(lista):
         return None
@@ -293,9 +273,6 @@ PERGUNTAS_VOTACAO = [
 
 
 def contar_votos():
-    """Conta os votos direto do Firestore (coleção "votos").
-    Cada documento é a cédula de uma pessoa: {'respostas': {'1': id, ..., '8': id}}.
-    Devolve (contadores, votantes), onde contadores[i] = {id_do_estande: quantidade}."""
     total = len(PERGUNTAS_VOTACAO)
     contadores = [{} for _ in range(total)]
     votantes = 0
