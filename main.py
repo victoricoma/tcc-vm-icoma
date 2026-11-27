@@ -547,8 +547,6 @@ def primeira_sem_resposta(respostas):
 
 @app.route('/votacao')
 def iniciar_votacao():
-    """Leva sempre para as perguntas, mesmo sem projetos cadastrados.
-    Só não deixa entrar quem não fez login ou quem já votou."""
     if 'uid' not in session or 'id_dispositivo' not in session:
         return redirect(url_for('register'))
 
@@ -567,9 +565,6 @@ def iniciar_votacao():
 
 @app.route('/votacao/pergunta/<int:numero>', methods=['GET', 'POST'])
 def exibir_pergunta(numero):
-    """Uma pergunta por tela. A resposta de cada tela fica na sessão
-    e a cédula só é gravada no banco ao finalizar a pergunta 8.
-    Sem projetos cadastrados, a tela abre normalmente, mas não aceita envio."""
     if 'uid' not in session or 'id_dispositivo' not in session:
         return redirect(url_for('register'))
 
@@ -659,8 +654,6 @@ def exibir_pergunta(numero):
 
 @app.route('/ranking')
 def ranking():
-    """Vencedor de cada pergunta + classificação geral (soma dos votos).
-    Os votos são lidos do Firestore, então o ranking não zera ao reiniciar o servidor."""
     lista = carregar_estandes()
     votos, votantes = contar_votos()
 
