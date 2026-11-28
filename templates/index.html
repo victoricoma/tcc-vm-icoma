@@ -374,7 +374,7 @@ Saiba Mais
 </div>
 <div>
 {% if noticia.link_externo %}
-<a href="{{ noticia.link_externo }}" target="_blank" rel="noopener noreferrer" class="btn-news-link">Acessar Noticia Externa <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+<a href="{{ noticia.link_externo }}" target="_blank" rel="noopener noreferrer" class="btn-news-link">Acessar Notícia Externa <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
 {% else %}
 <button class="btn-news-link" data-bs-toggle="collapse" data-bs-target="#materia-{{ loop.index }}" onclick="toggleText(this)">Ler Instruções</button>
 <div class="collapse full-story-text" id="materia-{{ loop.index }}">{{ noticia.conteudo }}</div>
@@ -385,24 +385,48 @@ Saiba Mais
 </div>
 {% endfor %}
 {% else %}
+
 <div class="col-md-4">
 <div class="news-card">
 <div class="news-img-wrapper"><img src="{{ url_for('static', filename='evento.jpg') }}" alt="Noticia 1" class="news-img"></div>
 <div class="news-body">
-<div><div class="news-date">15 de Junho, 2026</div><h3 class="news-title">Grande Abertura da Feira Tecnológica</h3><p class="news-text">Os portões estão abertos! Venha conferir os projetos inovadores desenvolvidos pelos alunos deste ano.</p></div>
-<div><button class="btn-news-link" data-bs-toggle="collapse" data-bs-target="#materia1" onclick="toggleText(this)">Ler Instruções</button><div class="collapse full-story-text" id="materia1">A cerimônia contou com a presença de diretores, professores e representantes da comunidade local. Estão expostos mais de 40 estandes com tecnologias que variam de automação até IA.</div></div>
+<div>
+<div class="news-date">Etec Matão</div>
+<h3 class="news-title">Grande Abertura da Feira Tecnológica</h3>
+<p class="news-text">Confira os detalhes do evento realizado na Etec de Matão com foco em inovação e futuro sustentável.</p>
+</div>
+<div>
+<a href="https://www.cps.sp.gov.br/etec-de-matao-realiza-evento-com-foco-em-inovacao-e-futuro-sustentavel/" target="_blank" rel="noopener noreferrer" class="btn-news-link">
+Ler Matéria Oficial <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+</a>
 </div>
 </div>
 </div>
+</div>
+
+
 <div class="col-md-4">
 <div class="news-card">
 <div class="news-img-wrapper"><img src="{{ url_for('static', filename='meninas.jpg') }}" alt="Noticia 2" class="news-img"></div>
 <div class="news-body">
-<div><div class="news-date">14 de Junho, 2026</div><h3 class="news-title">Como Funciona o Novo Sistema Score</h3><p class="news-text">Entenda como a sua avaliação digital ajuda a computar as notas parciais e definir os vencedores em tempo real.</p></div>
-<div><button class="btn-news-link" data-bs-toggle="collapse" data-bs-target="#materia2" onclick="toggleText(this)">Ler Instruções</button><div class="collapse full-story-text" id="materia2">Cada QR Code presente nos estandes leva diretamente para a área de votação. A contagem utiliza algoritmos em tempo real para ranking justo dos projetos.</div></div>
+<div>
+<div class="news-date">Educação &amp; Inovação</div>
+<h3 class="news-title">A Importância das Feiras Tecnológicas</h3>
+<p class="news-text">Esses eventos estimulam o pensamento crítico, a criatividade e aproximam os estudantes da prática profissional.</p>
+</div>
+<div class="d-flex flex-column gap-2">
+<a href="https://www.educamaisbrasil.com.br/educacao/escolas/importancia-da-feira-de-ciencias-para-construcao-do-pensamento-cientifico" target="_blank" rel="noopener noreferrer" class="btn-news-link">
+Pensamento Científico na Escola <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+</a>
+<a href="https://porvir.org/importancia-da-feira-de-ciencias/" target="_blank" rel="noopener noreferrer" class="btn-news-link">
+Feiras e Protagonismo Estudantil <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+</a>
 </div>
 </div>
 </div>
+</div>
+
+
 <div class="col-md-4">
 <div class="news-card">
 <div class="news-img-wrapper"><img src="{{ url_for('static', filename='informatica.jpg') }}" alt="Noticia Externa" class="news-img"></div>
@@ -413,7 +437,6 @@ Saiba Mais
 </div>
 </div>
 {% endif %}
-</div>
 </div>
 </section>
 
